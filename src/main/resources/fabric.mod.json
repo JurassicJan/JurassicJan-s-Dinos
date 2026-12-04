@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "spinosaurus",
+	"version": "${version}",
+	"name": "Spinosaurus",
+	"description": "Fuegt den Spinosaurus hinzu. Er lebt an Fluessen.",
+	"authors": ["Jan"],
+	"license": "MIT",
+	"icon": "assets/spinosaurus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.example.spinosaurus.SpinosaurusMod"],
+		"client": ["com.example.spinosaurus.client.SpinosaurusClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.17.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

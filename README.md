@@ -1,0 +1,13 @@
+# Spinosaurus (Fabric, Minecraft 26.3)
+
+- Spawnt in Fluss-Biomen (`minecraft:river`), am Ufer oder im flachen Wasser, in neu erkundeten Gebieten am haeufigsten
+- Spawn-Ei im Kreativmenue; Befehl: `/summon spinosaurus:spinosaurus`
+- Animationen: Stand (im Stehen), Roar (Ziel entdeckt / gelegentlich), Attack (Biss)
+- Eigener Bruell-Sound (`sounds/entity/spinosaurus_roar.ogg`)
+- Greift Spieler an, die naeher als 10 Bloecke kommen, und wehrt sich
+
+## Bauen
+Auf GitHub: Dateien ins Repository hochladen (inklusive `.github`), Tab "Actions", Artefakt `spinosaurus` herunterladen.
+Lokal (JDK 25, Gradle 9.7.1): `gradle build`, das Jar liegt in `build/libs/`.
+
+Benoetigt Fabric Loader und Fabric API.
