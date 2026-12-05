@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "spinosaurus:block/hammond_statue"}, "facing=east": {"model": "spinosaurus:block/hammond_statue", "y": 90}, "facing=south": {"model": "spinosaurus:block/hammond_statue", "y": 180}, "facing=west": {"model": "spinosaurus:block/hammond_statue", "y": 270}}}

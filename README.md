@@ -31,3 +31,8 @@ Benoetigt Fabric Loader und Fabric API.
 ## Zaun
 - Zaunpfosten: ueberall platzierbar, hoechstens 4 uebereinander
 - Zaungitter (Item): ersten Pfosten anklicken, dann den zweiten. Gerade Linie, hoechstens 10 Bloecke dazwischen, 1 Gitter pro Block
+
+## Deko
+- Hammond-Statue (`/give @s spinosaurus:hammond_statue`), braucht 2 Bloecke Hoehe
+- Hammonds Gehstock (`/give @s spinosaurus:walking_stick`)
+- Bei gestapelten Zaunpfosten hat nur der oberste die Lampe
