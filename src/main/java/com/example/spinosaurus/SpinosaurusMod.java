@@ -76,6 +76,7 @@ public class SpinosaurusMod implements ModInitializer {
 				MobCategory.CREATURE, SPINOSAURUS, SPAWN_WEIGHT, MIN_GROUP, MAX_GROUP);
 
 		registerGallilimus();
+		ModBlocks.register();
 	}
 
 	private static void registerGallilimus() {
