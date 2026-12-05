@@ -21,7 +21,7 @@ public final class ModBlocks {
 				.strength(5.0F, 1200.0F)
 				.sound(SoundType.METAL)
 				.noOcclusion()
-				.pushReaction(PushReaction.BLOCK)));
+				.pushReaction(PushReaction.IMMOVEABLE)));
 
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, SpinosaurusMod.id("gate_block"));
 		Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
