@@ -77,6 +77,7 @@ public class SpinosaurusMod implements ModInitializer {
 
 		registerGallilimus();
 		ModBlocks.register();
+		FenceBlocks.register();
 	}
 
 	private static void registerGallilimus() {
