@@ -43,6 +43,16 @@ public class SpinosaurusMod implements ModInitializer {
 			BuiltInRegistries.SOUND_EVENT, id("entity.spinosaurus.roar"),
 			SoundEvent.createVariableRangeEvent(id("entity.spinosaurus.roar")));
 
+	public static final ResourceKey<EntityType<?>> GALLILIMUS_KEY =
+			ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "gallilimus"));
+
+	public static final EntityType<GallilimusEntity> GALLILIMUS = Registry.register(
+			BuiltInRegistries.ENTITY_TYPE, GALLILIMUS_KEY,
+			EntityType.Builder.<GallilimusEntity>of(GallilimusEntity::new, MobCategory.CREATURE)
+					.sized(0.9F, 1.9F)
+					.clientTrackingRange(10)
+					.build(GALLILIMUS_KEY));
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -60,5 +70,22 @@ public class SpinosaurusMod implements ModInitializer {
 				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpinosaurusEntity::checkSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER),
 				MobCategory.CREATURE, SPINOSAURUS, SPAWN_WEIGHT, MIN_GROUP, MAX_GROUP);
+
+		registerGallilimus();
+	}
+
+	private static void registerGallilimus() {
+		FabricDefaultAttributeRegistry.register(GALLILIMUS, GallilimusEntity.createGallilimusAttributes());
+
+		ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("gallilimus_spawn_egg"));
+		Item egg = Registry.register(BuiltInRegistries.ITEM, eggKey,
+				new SpawnEggItem(new Item.Properties().spawnEgg(GALLILIMUS).setId(eggKey)));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(egg));
+
+		SpawnPlacements.register(GALLILIMUS, SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GallilimusEntity::checkSpawnRules);
+		// Herden von 2 bis 4 Tieren in Ebenen
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS),
+				MobCategory.CREATURE, GALLILIMUS, 12, 2, 4);
 	}
 }

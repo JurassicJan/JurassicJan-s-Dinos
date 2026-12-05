@@ -11,3 +11,9 @@ Auf GitHub: Dateien ins Repository hochladen (inklusive `.github`), Tab "Actions
 Lokal (JDK 25, Gradle 9.7.1): `gradle build`, das Jar liegt in `build/libs/`.
 
 Benoetigt Fabric Loader und Fabric API.
+
+## Gallilimus
+- Spawnt in Herden (2 bis 4) in Ebenen und Sonnenblumenebenen
+- Animationen: Stand, Eat (auf Gras), Roar (gelegentlich), Run (beim Laufen, mit Staubwolken beim Rennen)
+- Flieht vor dem Spinosaurus und wenn er verletzt wird
+- `/summon spinosaurus:gallilimus`
