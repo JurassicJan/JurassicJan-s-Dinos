@@ -39,6 +39,7 @@ public class GallilimusEntity extends PathfinderMob {
 
 	private int roarTicks;
 	private int eatTicks;
+	private int runRoarCooldown;
 
 	public GallilimusEntity(EntityType<? extends GallilimusEntity> type, Level level) {
 		super(type, level);
@@ -93,6 +94,15 @@ public class GallilimusEntity extends PathfinderMob {
 				this.spawnDust();
 			}
 		} else {
+			if (this.runRoarCooldown > 0) {
+				this.runRoarCooldown--;
+			}
+			boolean running = !this.getNavigation().isDone() && this.getMoveControl().getSpeedModifier() >= 1.4;
+			if (running && this.roarTicks == 0 && this.runRoarCooldown == 0 && this.random.nextInt(40) == 0) {
+				this.startRoar();
+				this.runRoarCooldown = 80; // mindestens 4 Sekunden Pause beim Rennen
+			}
+
 			if (this.eatTicks > 0) {
 				if (this.hurtTime > 0) {
 					this.eatTicks = 0;
@@ -105,12 +115,16 @@ public class GallilimusEntity extends PathfinderMob {
 					this.eatTicks = EAT_TICKS;
 					this.level().broadcastEntityEvent(this, EVENT_EAT);
 				} else if (this.random.nextInt(800) == 0) {
-					this.roarTicks = ROAR_TICKS;
-					this.level().broadcastEntityEvent(this, EVENT_ROAR);
-					this.playSound(SoundEvents.PARROT_AMBIENT, 1.5F, 0.6F);
+					this.startRoar();
 				}
 			}
 		}
+	}
+
+	private void startRoar() {
+		this.roarTicks = ROAR_TICKS;
+		this.level().broadcastEntityEvent(this, EVENT_ROAR);
+		this.playSound(SpinosaurusMod.GALLILIMUS_ROAR_SOUND, 2.0F, 0.95F + this.random.nextFloat() * 0.1F);
 	}
 
 	/** Staubwolken hinter den Fuessen: helle Staubfahne plus Kruemel vom Boden. */

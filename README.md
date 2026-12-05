@@ -15,5 +15,6 @@ Benoetigt Fabric Loader und Fabric API.
 ## Gallilimus
 - Spawnt in Herden (2 bis 4) in Ebenen und Sonnenblumenebenen
 - Animationen: Stand, Eat (auf Gras), Roar (gelegentlich), Run (beim Laufen, mit Staubwolken beim Rennen)
+- Eigener Ruf-Sound; ruft auch manchmal waehrend des Rennens
 - Flieht vor dem Spinosaurus und wenn er verletzt wird
 - `/summon spinosaurus:gallilimus`

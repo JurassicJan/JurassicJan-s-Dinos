@@ -53,6 +53,10 @@ public class SpinosaurusMod implements ModInitializer {
 					.clientTrackingRange(10)
 					.build(GALLILIMUS_KEY));
 
+	public static final SoundEvent GALLILIMUS_ROAR_SOUND = Registry.register(
+			BuiltInRegistries.SOUND_EVENT, Identifier.fromNamespaceAndPath(MOD_ID, "entity.gallilimus.roar"),
+			SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(MOD_ID, "entity.gallilimus.roar")));
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}

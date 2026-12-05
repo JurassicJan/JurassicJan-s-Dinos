@@ -1,1 +1,1 @@
-{"entity.spinosaurus.roar":{"subtitle":"subtitles.spinosaurus.roar","sounds":[{"name":"spinosaurus:entity/spinosaurus_roar"}]}}
+{"entity.spinosaurus.roar": {"subtitle": "subtitles.spinosaurus.roar", "sounds": [{"name": "spinosaurus:entity/spinosaurus_roar"}]}, "entity.gallilimus.roar": {"subtitle": "subtitles.spinosaurus.gallilimus_roar", "sounds": [{"name": "spinosaurus:entity/gallilimus_roar"}]}}
