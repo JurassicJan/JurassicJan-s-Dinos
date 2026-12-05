@@ -35,7 +35,7 @@ public class SpinosaurusMod implements ModInitializer {
 	public static final EntityType<SpinosaurusEntity> SPINOSAURUS = Registry.register(
 			BuiltInRegistries.ENTITY_TYPE, SPINOSAURUS_KEY,
 			EntityType.Builder.<SpinosaurusEntity>of(SpinosaurusEntity::new, MobCategory.CREATURE)
-					.sized(2.2F, 2.8F)
+					.sized(3.5F, 4.8F)
 					.clientTrackingRange(10)
 					.build(SPINOSAURUS_KEY));
 
@@ -49,7 +49,7 @@ public class SpinosaurusMod implements ModInitializer {
 	public static final EntityType<GallilimusEntity> GALLILIMUS = Registry.register(
 			BuiltInRegistries.ENTITY_TYPE, GALLILIMUS_KEY,
 			EntityType.Builder.<GallilimusEntity>of(GallilimusEntity::new, MobCategory.CREATURE)
-					.sized(0.9F, 1.9F)
+					.sized(1.3F, 3.0F)
 					.clientTrackingRange(10)
 					.build(GALLILIMUS_KEY));
 

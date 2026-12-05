@@ -12,6 +12,10 @@ Lokal (JDK 25, Gradle 9.7.1): `gradle build`, das Jar liegt in `build/libs/`.
 
 Benoetigt Fabric Loader und Fabric API.
 
+## Groesse
+- Spinosaurus: 5 Bloecke hoch, 14 Bloecke lang
+- Gallilimus: 3 Bloecke hoch
+
 ## Gallilimus
 - Spawnt in Herden (2 bis 4) in Ebenen und Sonnenblumenebenen
 - Animationen: Stand, Eat (auf Gras), Roar (gelegentlich), Run (beim Laufen, mit Staubwolken beim Rennen)

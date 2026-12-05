@@ -59,7 +59,7 @@ public class SpinosaurusEntity extends PathfinderMob {
 				.add(Attributes.ATTACK_KNOCKBACK, 1.0)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
 				.add(Attributes.FOLLOW_RANGE, 24.0)
-				.add(Attributes.STEP_HEIGHT, 1.1);
+				.add(Attributes.STEP_HEIGHT, 1.6);
 	}
 
 	/** Am Flussufer oder im flachen Wasser, nur bei Tageslicht. */
