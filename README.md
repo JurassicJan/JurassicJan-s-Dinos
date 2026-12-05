@@ -26,3 +26,4 @@ Benoetigt Fabric Loader und Fabric API.
 ## Gate Block
 - Schiebetor, 3 breit und 2 hoch. Rechtsklick: gleitet 3 Bloecke nach rechts, erneuter Rechtsklick: zurueck
 - Im Kreativmenue unter Funktionsbloecke, oder `/give @s spinosaurus:gate_block`
+- Rezept: Stein in den Ecken, Eisenbarren an den Seiten, Redstone in der Mitte

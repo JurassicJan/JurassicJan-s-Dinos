@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"pattern": [
+		"SIS",
+		"IRI",
+		"SIS"
+	],
+	"key": {
+		"S": "minecraft:stone",
+		"I": "minecraft:iron_ingot",
+		"R": "minecraft:redstone"
+	},
+	"result": {
+		"id": "spinosaurus:gate_block",
+		"count": 1
+	}
+}
