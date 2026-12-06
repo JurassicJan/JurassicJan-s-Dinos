@@ -83,7 +83,7 @@ public class CompsognathusModel extends EntityModel<CompsognathusRenderState> {
 		super.setupAnim(state);
 
 		// Das Blockbench-Modell liegt entlang der X-Achse, der Kopf muss nach vorne zeigen
-		this.root.yRot = (float) (Math.PI / 2.0);
+		this.root.yRot = (float) (-Math.PI / 2.0);
 
 		this.run.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 1.4F, 1.5F);
 		this.stand.apply(state.standAnimationState, state.ageInTicks);
