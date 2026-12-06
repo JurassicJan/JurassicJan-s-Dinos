@@ -1,6 +1,7 @@
 package com.example.spinosaurus;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -54,6 +55,12 @@ public class CompsognathusEntity extends PathfinderMob {
 		return level.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && level.getRawBrightness(pos, 0) > 8;
 	}
 
+	/** Beute: Huehner und Kaninchen (ueber den Registry-Namen, unabhaengig von Klassenpaketen). */
+	private static boolean isPrey(LivingEntity target) {
+		String path = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
+		return path.equals("chicken") || path.equals("rabbit");
+	}
+
 	@Override
 	public int getMaxSpawnClusterSize() {
 		return 5;
@@ -70,7 +77,7 @@ public class CompsognathusEntity extends PathfinderMob {
 		// Das Rudel hilft einem verletzten Tier
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false,
-				(target, level) -> target.getType() == EntityType.CHICKEN || target.getType() == EntityType.RABBIT));
+				(target, level) -> isPrey(target)));
 	}
 
 	@Override
@@ -114,17 +121,17 @@ public class CompsognathusEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.CHICKEN_AMBIENT;
+		return SoundEvents.PARROT_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.CHICKEN_HURT;
+		return SoundEvents.PARROT_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.CHICKEN_DEATH;
+		return SoundEvents.PARROT_DEATH;
 	}
 
 	private static class CompsognathusAttackGoal extends MeleeAttackGoal {
