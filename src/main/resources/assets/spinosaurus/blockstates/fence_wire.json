@@ -1,1 +1,1 @@
-{"variants": {"axis=z": {"model": "spinosaurus:block/fence_wire"}, "axis=x": {"model": "spinosaurus:block/fence_wire", "y": 90}}}
+{"variants": {"axis=z,diagonal=false": {"model": "spinosaurus:block/fence_wire"}, "axis=x,diagonal=false": {"model": "spinosaurus:block/fence_wire", "y": 90}, "axis=x,diagonal=true": {"model": "spinosaurus:block/fence_wire_diag_se"}, "axis=z,diagonal=true": {"model": "spinosaurus:block/fence_wire_diag_ne"}}}

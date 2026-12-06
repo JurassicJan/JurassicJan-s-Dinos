@@ -25,6 +25,13 @@ public class FencePostBlock extends Block {
 	public static final int MAX_HEIGHT = 4;
 	/** Nur der oberste Pfosten eines Stapels traegt die Lampe. */
 	public static final BooleanProperty LAMP = BooleanProperty.create("lamp");
+	public static final BooleanProperty NORTH_EAST = BooleanProperty.create("ne");
+	public static final BooleanProperty SOUTH_EAST = BooleanProperty.create("se");
+	public static final BooleanProperty SOUTH_WEST = BooleanProperty.create("sw");
+	public static final BooleanProperty NORTH_WEST = BooleanProperty.create("nw");
+
+	/** Alle 8 Richtungen als (dx, dz). */
+	public static final int[][] DIRECTIONS = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}};
 
 	private static final VoxelShape CENTER = Block.box(5, 0, 5, 11, 16, 11);
 
@@ -32,22 +39,30 @@ public class FencePostBlock extends Block {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LAMP, true)
 				.setValue(BlockStateProperties.NORTH, false).setValue(BlockStateProperties.EAST, false)
-				.setValue(BlockStateProperties.SOUTH, false).setValue(BlockStateProperties.WEST, false));
+				.setValue(BlockStateProperties.SOUTH, false).setValue(BlockStateProperties.WEST, false)
+				.setValue(NORTH_EAST, false).setValue(SOUTH_EAST, false)
+				.setValue(SOUTH_WEST, false).setValue(NORTH_WEST, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(FACING, LAMP, BlockStateProperties.NORTH, BlockStateProperties.EAST,
-				BlockStateProperties.SOUTH, BlockStateProperties.WEST);
+				BlockStateProperties.SOUTH, BlockStateProperties.WEST,
+				NORTH_EAST, SOUTH_EAST, SOUTH_WEST, NORTH_WEST);
 	}
 
-	public static BooleanProperty side(Direction direction) {
-		return switch (direction) {
-			case EAST -> BlockStateProperties.EAST;
-			case SOUTH -> BlockStateProperties.SOUTH;
-			case WEST -> BlockStateProperties.WEST;
-			default -> BlockStateProperties.NORTH;
-		};
+	/** Anschluss-Eigenschaft fuer eine Richtung (dx, dz), gerade oder diagonal. */
+	public static BooleanProperty arm(int dx, int dz) {
+		if (dx == 0) {
+			return dz < 0 ? BlockStateProperties.NORTH : BlockStateProperties.SOUTH;
+		}
+		if (dz == 0) {
+			return dx > 0 ? BlockStateProperties.EAST : BlockStateProperties.WEST;
+		}
+		if (dx > 0) {
+			return dz < 0 ? NORTH_EAST : SOUTH_EAST;
+		}
+		return dz > 0 ? SOUTH_WEST : NORTH_WEST;
 	}
 
 	@Override
@@ -57,6 +72,10 @@ public class FencePostBlock extends Block {
 		if (state.getValue(BlockStateProperties.SOUTH)) shape = Shapes.or(shape, Block.box(7, 0, 11, 9, 16, 16));
 		if (state.getValue(BlockStateProperties.WEST)) shape = Shapes.or(shape, Block.box(0, 0, 7, 5, 16, 9));
 		if (state.getValue(BlockStateProperties.EAST)) shape = Shapes.or(shape, Block.box(11, 0, 7, 16, 16, 9));
+		if (state.getValue(NORTH_EAST)) shape = Shapes.or(shape, Block.box(10, 0, 2, 14, 16, 6));
+		if (state.getValue(SOUTH_EAST)) shape = Shapes.or(shape, Block.box(10, 0, 10, 14, 16, 14));
+		if (state.getValue(SOUTH_WEST)) shape = Shapes.or(shape, Block.box(2, 0, 10, 6, 16, 14));
+		if (state.getValue(NORTH_WEST)) shape = Shapes.or(shape, Block.box(2, 0, 2, 6, 16, 6));
 		return shape;
 	}
 
@@ -87,9 +106,9 @@ public class FencePostBlock extends Block {
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
 		if (!level.isClientSide()) {
 			// Gitter, das an diesem Pfosten haengt, faellt mit ab
-			for (Direction direction : Direction.Plane.HORIZONTAL) {
-				if (state.getValue(side(direction))) {
-					FenceWireBlock.removeRun(level, pos, direction, !player.isCreative());
+			for (int[] d : DIRECTIONS) {
+				if (state.getValue(arm(d[0], d[1]))) {
+					FenceWireBlock.removeRun(level, pos, d[0], d[1], !player.isCreative());
 				}
 			}
 		}

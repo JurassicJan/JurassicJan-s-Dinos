@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -57,17 +56,19 @@ public class FenceMeshItem extends Item {
 			message(player, "fence_cancel");
 			return InteractionResult.SUCCESS;
 		}
-		if (dx != 0 && dz != 0) {
+		// gerade Linie oder genau diagonal (45 Grad)
+		if (dx != 0 && dz != 0 && Math.abs(dx) != Math.abs(dz)) {
 			message(player, "fence_line");
 			return InteractionResult.SUCCESS;
 		}
-		int length = Math.abs(dx + dz);
+		int length = Math.max(Math.abs(dx), Math.abs(dz));
 		if (length - 1 > MAX_BETWEEN) {
 			message(player, "fence_far");
 			return InteractionResult.SUCCESS;
 		}
-		Direction direction = dx > 0 ? Direction.EAST : dx < 0 ? Direction.WEST : dz > 0 ? Direction.SOUTH : Direction.NORTH;
-		BlockPos b = new BlockPos(clicked.getX(), a.getY(), clicked.getZ());
+		int sx = Integer.signum(dx);
+		int sz = Integer.signum(dz);
+		BlockState wireState = FenceWireBlock.stateFor(sx, sz);
 
 		// verbunden wird jede Hoehe, auf der beide Pfostenstapel einen Pfosten haben
 		int bottom = Math.max(bottom(level, a).getY(), bottom(level, clicked).getY());
@@ -80,9 +81,9 @@ public class FenceMeshItem extends Item {
 		List<BlockPos> wires = new ArrayList<>();
 		for (int y = bottom; y <= top; y++) {
 			for (int i = 1; i < length; i++) {
-				BlockPos pos = new BlockPos(a.getX(), y, a.getZ()).relative(direction, i);
+				BlockPos pos = new BlockPos(a.getX() + sx * i, y, a.getZ() + sz * i);
 				BlockState state = level.getBlockState(pos);
-				if (state.is(FenceBlocks.WIRE) && state.getValue(FenceWireBlock.AXIS) == direction.getAxis()) {
+				if (FenceWireBlock.matches(state, sx, sz)) {
 					continue; // schon gespannt
 				}
 				if (!state.canBeReplaced()) {
@@ -98,12 +99,11 @@ public class FenceMeshItem extends Item {
 		}
 
 		for (BlockPos pos : wires) {
-			level.setBlock(pos, FenceBlocks.WIRE.defaultBlockState().setValue(FenceWireBlock.AXIS, direction.getAxis()),
-					Block.UPDATE_ALL);
+			level.setBlock(pos, wireState, Block.UPDATE_ALL);
 		}
 		for (int y = bottom; y <= top; y++) {
-			connect(level, new BlockPos(a.getX(), y, a.getZ()), direction);
-			connect(level, new BlockPos(b.getX(), y, b.getZ()), direction.getOpposite());
+			connect(level, new BlockPos(a.getX(), y, a.getZ()), sx, sz);
+			connect(level, new BlockPos(clicked.getX(), y, clicked.getZ()), -sx, -sz);
 		}
 		if (!player.isCreative()) {
 			context.getItemInHand().shrink(wires.size());
@@ -113,8 +113,8 @@ public class FenceMeshItem extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
-	private static void connect(Level level, BlockPos pos, Direction direction) {
-		level.setBlock(pos, level.getBlockState(pos).setValue(FencePostBlock.side(direction), true), Block.UPDATE_ALL);
+	private static void connect(Level level, BlockPos pos, int dx, int dz) {
+		level.setBlock(pos, level.getBlockState(pos).setValue(FencePostBlock.arm(dx, dz), true), Block.UPDATE_ALL);
 	}
 
 	private static BlockPos bottom(Level level, BlockPos pos) {

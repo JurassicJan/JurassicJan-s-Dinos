@@ -36,3 +36,4 @@ Benoetigt Fabric Loader und Fabric API.
 - Hammond-Statue (`/give @s spinosaurus:hammond_statue`), braucht 2 Bloecke Hoehe
 - Hammonds Gehstock (`/give @s spinosaurus:walking_stick`)
 - Bei gestapelten Zaunpfosten hat nur der oberste die Lampe
+- Zaungitter geht auch diagonal: beide Pfosten gleich weit in x und z entfernt (45 Grad)
