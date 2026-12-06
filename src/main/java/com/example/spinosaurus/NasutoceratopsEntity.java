@@ -272,7 +272,7 @@ public class NasutoceratopsEntity extends TamableAnimal {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.COW_AMBIENT;
+		return SoundEvents.RAVAGER_AMBIENT;
 	}
 
 	@Override
