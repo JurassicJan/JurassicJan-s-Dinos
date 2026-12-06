@@ -67,6 +67,17 @@ public class SpinosaurusMod implements ModInitializer {
 					.clientTrackingRange(8)
 					.build(COMPSOGNATHUS_KEY));
 
+	public static final ResourceKey<EntityType<?>> NASUTOCERATOPS_KEY =
+			ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "nasutoceratops"));
+
+	public static final EntityType<NasutoceratopsEntity> NASUTOCERATOPS = Registry.register(
+			BuiltInRegistries.ENTITY_TYPE, NASUTOCERATOPS_KEY,
+			EntityType.Builder.<NasutoceratopsEntity>of(NasutoceratopsEntity::new, MobCategory.CREATURE)
+					.sized(2.0F, 2.6F)
+					.passengerAttachments(1.65F)
+					.clientTrackingRange(10)
+					.build(NASUTOCERATOPS_KEY));
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -87,9 +98,25 @@ public class SpinosaurusMod implements ModInitializer {
 
 		registerGallilimus();
 		registerCompsognathus();
+		registerNasutoceratops();
 		ModBlocks.register();
 		FenceBlocks.register();
 		DecoBlocks.register();
+	}
+
+	private static void registerNasutoceratops() {
+		FabricDefaultAttributeRegistry.register(NASUTOCERATOPS, NasutoceratopsEntity.createNasutoceratopsAttributes());
+
+		ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("nasutoceratops_spawn_egg"));
+		Item egg = Registry.register(BuiltInRegistries.ITEM, eggKey,
+				new SpawnEggItem(new Item.Properties().spawnEgg(NASUTOCERATOPS).setId(eggKey)));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(egg));
+
+		SpawnPlacements.register(NASUTOCERATOPS, SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, NasutoceratopsEntity::checkSpawnRules);
+		// Gruppen von 2 bis 3 Tieren in Waeldern
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST,
+				Biomes.DARK_FOREST), MobCategory.CREATURE, NASUTOCERATOPS, 8, 2, 3);
 	}
 
 	private static void registerCompsognathus() {

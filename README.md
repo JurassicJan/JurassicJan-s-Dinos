@@ -42,3 +42,12 @@ Benoetigt Fabric Loader und Fabric API.
 - Spawnt in Rudeln von 4 bis 5 in Taiga-Biomen (Taiga, Schnee-Taiga, alte Kiefern- und Fichtentaiga)
 - Animationen: Stand, Run, Attack; jagt Huehner und Kaninchen, das Rudel wehrt sich gemeinsam
 - `/summon spinosaurus:compsognathus`
+
+## Nasutoceratops
+
+- Spawnt in Wäldern (Forest, Birch Forest, Dark Forest) in Gruppen von 2-3 Tieren.
+- Zähmen: Mit beliebigen Blättern rechtsklicken (Chance 1/3 pro Blatt). Gezähmte Tiere heilt man ebenfalls mit Blättern.
+- Kiste: Mit einer Kiste in der Hand auf das gezähmte Tier rechtsklicken - die Kiste erscheint auf dem Rücken.
+- Inventar: Schleichen (Shift) + Rechtsklick öffnet die Kiste mit 27 Slots. Beim Tod fallen Kiste und Inhalt.
+- Reiten: Rechtsklick ohne Item (nur der Besitzer). Steuerung wie bei anderen Reittieren, Kamera gibt die Richtung vor.
+- Test: `/summon spinosaurus:nasutoceratops`

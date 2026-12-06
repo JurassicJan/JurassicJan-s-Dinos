@@ -16,8 +16,13 @@ public class SpinosaurusClient implements ClientModInitializer {
 	public static final ModelLayerLocation COMPSOGNATHUS_LAYER =
 			new ModelLayerLocation(SpinosaurusMod.id("compsognathus"), "main");
 
+	public static final ModelLayerLocation NASUTOCERATOPS_LAYER =
+			new ModelLayerLocation(SpinosaurusMod.id("nasutoceratops"), "main");
+
 	@Override
 	public void onInitializeClient() {
+		ModelLayerRegistry.registerModelLayer(NASUTOCERATOPS_LAYER, NasutoceratopsModel::createLayer);
+		EntityRenderers.register(SpinosaurusMod.NASUTOCERATOPS, NasutoceratopsRenderer::new);
 		ModelLayerRegistry.registerModelLayer(LAYER, SpinosaurusModel::createLayer);
 		EntityRenderers.register(SpinosaurusMod.SPINOSAURUS, SpinosaurusRenderer::new);
 		ModelLayerRegistry.registerModelLayer(GALLILIMUS_LAYER, GallilimusModel::createLayer);
