@@ -57,6 +57,16 @@ public class SpinosaurusMod implements ModInitializer {
 			BuiltInRegistries.SOUND_EVENT, Identifier.fromNamespaceAndPath(MOD_ID, "entity.gallilimus.roar"),
 			SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(MOD_ID, "entity.gallilimus.roar")));
 
+	public static final ResourceKey<EntityType<?>> COMPSOGNATHUS_KEY =
+			ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "compsognathus"));
+
+	public static final EntityType<CompsognathusEntity> COMPSOGNATHUS = Registry.register(
+			BuiltInRegistries.ENTITY_TYPE, COMPSOGNATHUS_KEY,
+			EntityType.Builder.<CompsognathusEntity>of(CompsognathusEntity::new, MobCategory.CREATURE)
+					.sized(0.7F, 0.55F)
+					.clientTrackingRange(8)
+					.build(COMPSOGNATHUS_KEY));
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -76,9 +86,26 @@ public class SpinosaurusMod implements ModInitializer {
 				MobCategory.CREATURE, SPINOSAURUS, SPAWN_WEIGHT, MIN_GROUP, MAX_GROUP);
 
 		registerGallilimus();
+		registerCompsognathus();
 		ModBlocks.register();
 		FenceBlocks.register();
 		DecoBlocks.register();
+	}
+
+	private static void registerCompsognathus() {
+		FabricDefaultAttributeRegistry.register(COMPSOGNATHUS, CompsognathusEntity.createCompsognathusAttributes());
+
+		ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("compsognathus_spawn_egg"));
+		Item egg = Registry.register(BuiltInRegistries.ITEM, eggKey,
+				new SpawnEggItem(new Item.Properties().spawnEgg(COMPSOGNATHUS).setId(eggKey)));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(egg));
+
+		SpawnPlacements.register(COMPSOGNATHUS, SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CompsognathusEntity::checkSpawnRules);
+		// Rudel von 4 bis 5 Tieren in allen Taiga-Biomen
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA,
+				Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA),
+				MobCategory.CREATURE, COMPSOGNATHUS, 10, 4, 5);
 	}
 
 	private static void registerGallilimus() {

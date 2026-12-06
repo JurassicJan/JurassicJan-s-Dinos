@@ -37,3 +37,8 @@ Benoetigt Fabric Loader und Fabric API.
 - Hammonds Gehstock (`/give @s spinosaurus:walking_stick`)
 - Bei gestapelten Zaunpfosten hat nur der oberste die Lampe
 - Zaungitter geht auch diagonal: beide Pfosten gleich weit in x und z entfernt (45 Grad)
+
+## Compsognathus
+- Spawnt in Rudeln von 4 bis 5 in Taiga-Biomen (Taiga, Schnee-Taiga, alte Kiefern- und Fichtentaiga)
+- Animationen: Stand, Run, Attack; jagt Huehner und Kaninchen, das Rudel wehrt sich gemeinsam
+- `/summon spinosaurus:compsognathus`

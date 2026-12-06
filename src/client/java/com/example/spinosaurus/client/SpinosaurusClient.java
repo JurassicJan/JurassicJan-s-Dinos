@@ -13,11 +13,16 @@ public class SpinosaurusClient implements ClientModInitializer {
 	public static final ModelLayerLocation GALLILIMUS_LAYER =
 			new ModelLayerLocation(SpinosaurusMod.id("gallilimus"), "main");
 
+	public static final ModelLayerLocation COMPSOGNATHUS_LAYER =
+			new ModelLayerLocation(SpinosaurusMod.id("compsognathus"), "main");
+
 	@Override
 	public void onInitializeClient() {
 		ModelLayerRegistry.registerModelLayer(LAYER, SpinosaurusModel::createLayer);
 		EntityRenderers.register(SpinosaurusMod.SPINOSAURUS, SpinosaurusRenderer::new);
 		ModelLayerRegistry.registerModelLayer(GALLILIMUS_LAYER, GallilimusModel::createLayer);
 		EntityRenderers.register(SpinosaurusMod.GALLILIMUS, GallilimusRenderer::new);
+		ModelLayerRegistry.registerModelLayer(COMPSOGNATHUS_LAYER, CompsognathusModel::createLayer);
+		EntityRenderers.register(SpinosaurusMod.COMPSOGNATHUS, CompsognathusRenderer::new);
 	}
 }
